@@ -1,0 +1,168 @@
+<div class="page-shell">
+  <header class="site-header" [class.mobile-menu-open]="isMobileMenuOpen">
+    <a class="brand" href="#top" aria-label="Growify home">
+      <img src="logo.png" alt="Growify Logo" class="brand-logo" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      @for (item of navItems; track item.href) {
+      <a [href]="item.href" (click)="closeMobileMenu()">{{ item.label }}</a>
+      }
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMobileMenuOpen" (click)="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="header-cta" href="#contact">უფასო კონსულტაცია</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">Growify • Modern websites for growth</p>
+        <h1 class="typing-title">
+          <span class="typing-placeholder" aria-hidden="true">{{ heroMessage }}</span>
+          <span class="typing-live">{{ typedHeroText }}<span class="typing-cursor" aria-hidden="true"></span></span>
+        </h1>
+
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">დავიწყოთ პროექტი</a>
+        </div>
+
+        <div class="stats-grid">
+          @for (stat of stats; track stat.label) {
+          <article class="stat-card">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </article>
+          }
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <article class="screen-card main-screen">
+          <div class="screen-topbar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="screen-content">
+            <p class="screen-kicker">Launch-ready website</p>
+            <h2>Premium design with clear sales flow</h2>
+            <div class="screen-chart">
+              <span class="bar bar-a"></span>
+              <span class="bar bar-b"></span>
+              <span class="bar bar-c"></span>
+              <span class="bar bar-d"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-narrow" id="problem">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Problem</p>
+        <h2>რატომ იკარგება პოტენციური კლიენტი?</h2>
+        <p>
+          ხშირად პრობლემა პროდუქტში არაა. პრობლემა იმაშია, როგორ ხვდებიან მომხმარებლები თქვენს
+          ბიზნესს პირველად ონლაინ.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        @for (problem of problems; track problem.title) {
+        <article class="glass-card" data-reveal>
+          <h3>{{ problem.title }}</h3>
+          <p>{{ problem.description }}</p>
+        </article>
+        }
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2>რას ვაკეთებთ Growify-ში</h2>
+        <p>ვქმნით ციფრულ გადაწყვეტილებებს, რომლებიც ზრდის თქვენს ბიზნესს, ამარტივებს პროცესებს და გიზიდავთ მეტ კლიენტს.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        @for (service of services; track service.title) {
+        <article class="service-card service-{{ service.accent }}" data-reveal>
+          @if (service.isNew) {
+          <span class="service-badge">NEW</span>
+          }
+          <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </article>
+        }
+      </div>
+    </section>
+
+
+
+    <section class="section cta-section" id="contact">
+      <div class="cta-panel" data-reveal>
+        <div class="cta-copy">
+          <p class="eyebrow">Contact</p>
+          <h2>მზად ხართ თქვენი ონლაინ იმიჯი ახალ დონეზე აიყვანოთ?</h2>
+          <p>
+            მოგვწერეთ რამდენიმე წინადადება თქვენი ბიზნესის შესახებ და დაგიბრუნდებით იდეით,
+            სტრუქტურით და საუკეთესო ფორმატით.
+          </p>
+
+          <div class="contact-pills">
+            <a href="mailto:info@growify.ge">info&#64;growify.ge</a>
+          </div>
+        </div>
+
+        <form class="contact-form" (submit)="onSubmit($event, nameInput.value, businessInput.value, messageInput.value)">
+          <label>
+            სახელი
+            <input #nameInput type="text" placeholder="თქვენი სახელი" required />
+          </label>
+          <label>
+            ბიზნესი
+            <input #businessInput type="text" placeholder="ბრენდი / კომპანია" />
+          </label>
+          <label>
+            რა გჭირდებათ?
+            <textarea #messageInput rows="5" placeholder="მოკლედ მოგვწერეთ მიზანი, სტილი ან სასურველი ვადა" required></textarea>
+          </label>
+          <button class="button button-primary button-full" type="submit" [disabled]="isSubmitting" [style.opacity]="isSubmitting ? 0.7 : 1">
+            {{ isSubmitting ? 'იგზავნება...' : 'გავაგზავნოთ მოთხოვნა' }}
+          </button>
+          
+          @if (submitSuccess) {
+            <p style="color: #8be3cf; font-size: 0.95rem; margin-top: 10px; text-align: center;">თქვენი მოთხოვნა წარმატებით გაიგზავნა! მალე დაგიკავშირდებით.</p>
+          }
+          @if (submitError) {
+            <p style="color: #ea5f4d; font-size: 0.95rem; margin-top: 10px; text-align: center;">დაფიქსირდა შეცდომა. გთხოვთ სცადოთ მოგვიანებით.</p>
+          }
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Growify Logo" class="footer-logo" />
+      <p>ავტომატიზაცია და ციფრული გადაწყვეტილებები, რომლებიც მუშაობს შენს ნაცვლად.</p>
+    </div>
+
+    <div class="footer-links">
+      @for (item of navItems; track item.href) {
+      <a [href]="item.href">{{ item.label }}</a>
+      }
+    </div>
+  </footer>
+</div>
