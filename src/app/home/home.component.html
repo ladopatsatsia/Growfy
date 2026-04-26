@@ -1,0 +1,183 @@
+<div class="page-shell">
+  <header class="site-header" [class.mobile-menu-open]="isMobileMenuOpen">
+    <a class="brand" href="#top" aria-label="Growify home">
+      <img src="logo.png" alt="Growify Logo" class="brand-logo" />
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      @for (item of navItems; track item.href) {
+      <a [href]="item.href" (click)="closeMobileMenu()">{{ item.label }}</a>
+      }
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu"
+      [attr.aria-expanded]="isMobileMenuOpen" (click)="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="header-cta" href="#contact">უფასო კონსულტაცია</a>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">Growify • Modern websites for growth</p>
+        <h1 class="typing-title">
+          <span class="typing-placeholder" aria-hidden="true">{{ heroMessage }}</span>
+          <span class="typing-live">{{ typedHeroText }}</span>
+        </h1>
+
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#contact">დავიწყოთ პროექტი</a>
+        </div>
+
+        <div class="stats-grid">
+          @for (stat of stats; track stat.label) {
+          <article class="stat-card">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </article>
+          }
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <article class="screen-card main-screen">
+          <div class="screen-topbar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="screen-content">
+            <p class="screen-kicker" style="color: #8be3cf; margin-bottom: 8px;">AR ინტეგრაცია</p>
+            <h2 style="font-size: 1.4rem; color: #fff; line-height: 1.4;">გადააქციე პროდუქტი რეალურ გამოცდილებად</h2>
+            
+            <div class="ar-scanner-widget">
+              <svg class="scanned-object" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+              
+              <div class="tracking-corner top-left"></div>
+              <div class="tracking-corner top-right"></div>
+              <div class="tracking-corner bottom-left"></div>
+              <div class="tracking-corner bottom-right"></div>
+
+              <div class="scan-line"></div>
+              <div class="tracking-dot"></div>
+              <div class="tracking-dot" style="top: 70%; left: 70%; animation-delay: 1s;"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-narrow" id="problem">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Problem</p>
+        <h2>რატომ იკარგება პოტენციური კლიენტი?</h2>
+        <p>
+          ხშირად პრობლემა პროდუქტში არაა — პრობლემა იმაშია, როგორ “ხედავს” მომხმარებელი მას ონლაინ.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        @for (problem of problems; track problem.title) {
+        <article class="glass-card" data-reveal>
+          <h3>{{ problem.title }}</h3>
+          <p>{{ problem.description }}</p>
+        </article>
+        }
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Services</p>
+        <h2>რას ვაკეთებთ Growify-ში</h2>
+        <p>ვქმნით AR გამოცდილებას, რომელიც თქვენს ბრენდს გამოარჩევს და მომხმარებელს აძლევს მიზეზს აგირჩიოთ თქვენ</p>
+      </div>
+
+      <div class="services-grid">
+        @for (service of services; track service.title) {
+        <article class="service-card service-{{ service.accent }}" data-reveal>
+          @if (service.isNew) {
+          <span class="service-badge">NEW</span>
+          }
+          <div class="service-icon" aria-hidden="true">{{ service.icon }}</div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+
+          @if (service.ctaUrl) {
+          <a [href]="service.ctaUrl" target="_blank" class="button button-secondary service-cta">
+            {{ service.ctaLabel }}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          }
+        </article>
+        }
+      </div>
+    </section>
+
+
+
+    <section class="section cta-section" id="contact">
+      <div class="cta-panel" data-reveal>
+        <div class="cta-copy">
+          <p class="eyebrow">Contact</p>
+          <h2>გსურთ თქვენი ბრენდი გამორჩეული გახდეს ციფრულ სივრცეში?</h2>
+          <p>
+            მოგვწერეთ თქვენი ბიზნესის შესახებ და დაგიბრუნებთ გადაწყვეტას, რომელიც აერთიანებს დიზაინს, ტექნოლოგიას და გაყიდვების ზრდას
+          </p>
+
+          <div class="contact-pills">
+            <a href="mailto:info@growify.ge">info&#64;growify.ge</a>
+          </div>
+        </div>
+
+        <form class="contact-form" (submit)="onSubmit($event, nameInput.value, businessInput.value, messageInput.value)">
+          <label>
+            სახელი
+            <input #nameInput type="text" placeholder="თქვენი სახელი" required />
+          </label>
+          <label>
+            ბიზნესი
+            <input #businessInput type="text" placeholder="ბრენდი / კომპანია" />
+          </label>
+          <label>
+            რა გჭირდებათ?
+            <textarea #messageInput rows="5" placeholder="მოკლედ მოგვწერეთ მიზანი, სტილი ან სასურველი ვადა" required></textarea>
+          </label>
+          <button class="button button-primary button-full" type="submit" [disabled]="isSubmitting" [style.opacity]="isSubmitting ? 0.7 : 1">
+            {{ isSubmitting ? 'იგზავნება...' : 'გავაგზავნოთ მოთხოვნა' }}
+          </button>
+          
+          @if (submitSuccess) {
+            <p style="color: #8be3cf; font-size: 0.95rem; margin-top: 10px; text-align: center;">თქვენი მოთხოვნა წარმატებით გაიგზავნა! მალე დაგიკავშირდებით.</p>
+          }
+          @if (submitError) {
+            <p style="color: #ea5f4d; font-size: 0.95rem; margin-top: 10px; text-align: center;">დაფიქსირდა შეცდომა. გთხოვთ სცადოთ მოგვიანებით.</p>
+          }
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Growify Logo" class="footer-logo" />
+      <p>ციფრული გამოცდილება, რომელსაც მომხმარებელი მიჰყავს გადაწყვეტილებამდე რომ იყიდოს შენთან.</p>
+    </div>
+
+    <div class="footer-links">
+      @for (item of navItems; track item.href) {
+      <a [href]="item.href">{{ item.label }}</a>
+      }
+    </div>
+  </footer>
+</div>

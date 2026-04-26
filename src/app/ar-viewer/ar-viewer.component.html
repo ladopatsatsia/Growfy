@@ -1,0 +1,43 @@
+<div class="ar-container">
+  <div class="viewer-wrapper">
+    <model-viewer 
+      src="/SheenChair.glb"
+      ar 
+      ar-modes="webxr scene-viewer quick-look" 
+      camera-controls 
+      tone-mapping="neutral" 
+      shadow-intensity="1"
+      auto-rotate
+      aria-label="A 3D model of a chair"
+      (load)="onModelLoad()">
+      
+      <button slot="ar-button" class="ar-button">
+        ნახე 3D-ში (AR)
+      </button>
+
+      <div id="ar-prompt">
+        <img src="https://modelviewer.dev/shared-assets/icons/hand.png">
+      </div>
+    </model-viewer>
+
+    @if (isLoading) {
+      <div class="custom-loader">
+        <div class="spinner"></div>
+        <span>მოდელი იტვირთება...</span>
+      </div>
+    }
+
+  </div>
+
+  <div class="desktop-only qr-panel">
+    <h3>დაასკანერე მობილურით</h3>
+    <p>გახსენი კამერა და დაასკანერე QR კოდი, რომ ნახო ეს სკამი შენს ოთახში</p>
+    <div class="qr-code">
+      <img [src]="qrUrl" alt="QR Code">
+    </div>
+    
+    <div class="back-link">
+        <a href="/">← დაბრუნება მთავარზე</a>
+    </div>
+  </div>
+</div>
