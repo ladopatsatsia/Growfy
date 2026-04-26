@@ -36,7 +36,7 @@ model-viewer {
   font-size: 1rem;
   color: #0d1322;
   position: absolute;
-  bottom: 32px;
+  bottom: 80px;
   left: 50%;
   transform: translateX(-50%);
   cursor: pointer;
